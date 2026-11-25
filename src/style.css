@@ -1,0 +1,1832 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================
+   1. ОСНОВА САЙТА
+===================================== */
+
+:root {
+  font-family: 'Nunito', sans-serif;
+  color: #19483d;
+  background: #fcf9f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #fcf9f1;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1500px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================
+   2. ВЕРХНЯЯ ПАНЕЛЬ
+===================================== */
+
+.topbar {
+  height: 76px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee9dd;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: transparent;
+  color: #17483c;
+  font-size: 29px;
+  font-weight: 900;
+  padding: 0;
+}
+
+.brand-mark {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  background: #d9f3df;
+  border-radius: 16px;
+  font-size: 27px;
+  box-shadow: 0 3px 8px #7cba8a30;
+}
+
+.brand-green {
+  color: #14996a;
+}
+
+.top-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sound-icon {
+  background: white;
+  border: 1px solid #eee8db;
+  border-radius: 17px;
+  padding: 12px 17px;
+}
+
+.top-progress b {
+  background: #fff0c6;
+  color: #725b24;
+  border-radius: 17px;
+  padding: 13px 19px;
+  font-size: 16px;
+  box-shadow: 0 3px 8px #d6b66c20;
+}
+
+/* =====================================
+   3. ГЛАВНЫЙ БАННЕР
+===================================== */
+
+.welcome-banner {
+  min-height: 390px;
+  margin-top: 27px;
+  border-radius: 38px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 45px 55px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(217, 243, 223, .96) 0%,
+      rgba(217, 243, 223, .75) 30%,
+      rgba(217, 243, 223, 0) 62%
+    ),
+    url("/dragon-banner.png") center center / cover no-repeat;
+}
+
+.welcome-banner::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 230px;
+  right: 4%;
+  bottom: -155px;
+  border-radius: 50%;
+  background: #83cd91;
+  box-shadow: 0 -12px 35px #ffffff44;
+}
+
+.welcome-banner::after {
+  content: "✿     ✿       ✿";
+  position: absolute;
+  right: 5%;
+  bottom: 17px;
+  color: #fff0b3;
+  font-size: 30px;
+  letter-spacing: 25px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 5;
+  max-width: 590px;
+}
+
+.welcome-content h1 {
+  color: #174b3e;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -2px;
+  font-weight: 900;
+  margin: 0 0 20px;
+}
+
+.welcome-content p {
+  color: #285849;
+  font-size: 21px;
+  font-weight: 800;
+  margin: 0 0 28px;
+}
+
+.welcome-content .primary-btn {
+  padding: 16px 29px;
+  background: linear-gradient(135deg, #29b77c, #13885e);
+  border-radius: 18px;
+  border: none;
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #086d4a, 0 10px 20px #21885e30;
+  transition: .2s;
+}
+
+.welcome-content .primary-btn:hover {
+  transform: translateY(-3px);
+}
+
+.welcome-content .primary-btn span {
+  margin-left: 12px;
+}
+
+/* =====================================
+   4. ДРАКОНЧИКИ В БАННЕРЕ
+===================================== */
+
+.welcome-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.banner-dragon {
+  position: absolute;
+  z-index: 2;
+  filter: drop-shadow(0 13px 8px #426e5430);
+  animation: dragonFloat 3.5s ease-in-out infinite;
+}
+
+.green-dragon {
+  right: 25%;
+  top: 1%;
+  font-size: 175px;
+}
+
+.purple-dragon {
+  right: 48%;
+  bottom: 2%;
+  font-size: 100px;
+  animation-delay: .6s;
+}
+
+.orange-dragon {
+  right: 6%;
+  bottom: 3%;
+  font-size: 115px;
+  animation-delay: 1.1s;
+}
+
+.banner-star {
+  position: absolute;
+  color: #fff0a4;
+  font-size: 42px;
+  animation: starTwinkle 2s ease-in-out infinite;
+}
+
+.star-one {
+  right: 43%;
+  top: 17%;
+}
+
+.star-two {
+  right: 12%;
+  top: 18%;
+  animation-delay: .7s;
+}
+
+/* =====================================
+   5. КАРТА ПРИКЛЮЧЕНИЙ
+===================================== */
+
+.adventures {
+  padding: 28px 0 24px;
+  scroll-margin-top: 20px;
+}
+
+.adventures-title {
+  font-size: 35px;
+  font-weight: 900;
+  margin: 0 0 20px;
+  color: #19483d;
+}
+
+.world-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+  align-items: stretch;
+}
+
+/* =====================================
+   6. КАРТОЧКИ МИРОВ
+===================================== */
+
+.world-card {
+  min-width: 0;
+  border-radius: 27px;
+  overflow: hidden;
+  padding: 0 15px 15px;
+  border: 1px solid transparent;
+  box-shadow: 0 7px 18px #557c6510;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.world-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #557c6520;
+}
+
+.world-card.mint {
+  background: #e0f5e7;
+  border-color: #bde8cd;
+}
+
+.world-card.lilac {
+  background: #eee7fb;
+  border-color: #ddcff7;
+}
+
+.world-card.peach {
+  background: #fff0dc;
+  border-color: #ffdbad;
+}
+
+/* Верхняя часть карточки */
+
+.world-header {
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  overflow: hidden;
+}
+
+.world-icon {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: #20a276;
+  color: white;
+  font-size: 29px;
+  font-weight: 900;
+  z-index: 2;
+}
+
+.lilac .world-icon {
+  background: #8052bc;
+}
+
+.peach .world-icon {
+  background: #d96742;
+}
+
+.world-info {
+  position: relative;
+  z-index: 3;
+  max-width: 72%;
+}
+
+.world-info h2 {
+  font-size: 22px;
+  line-height: 1.13;
+  font-weight: 900;
+  color: #204c40;
+  margin: 0 0 7px;
+}
+
+.world-info p {
+  font-size: 14px;
+  font-weight: 700;
+  color: #638176;
+  margin: 0;
+}
+
+/* Дракончики на карточках */
+
+.world-header .world-dragon {
+  position: absolute;
+  right: -7px;
+  bottom: -13px;
+  font-size: 94px;
+  z-index: 1;
+  filter: drop-shadow(0 8px 5px #315b4230);
+  animation: dragonFloat 3.5s ease-in-out infinite;
+}
+
+/* =====================================
+   7. КНОПКИ ЗАДАНИЙ
+===================================== */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-button {
+  width: 100%;
+  min-height: 57px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 11px;
+  background: #fffefa;
+  color: #244b40;
+  border: 1px solid #ffffff;
+  border-radius: 17px;
+  text-align: left;
+  box-shadow: 0 3px 5px #557c6512;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.task-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 13px #557c6520;
+}
+
+.task-button:active {
+  transform: scale(.98);
+}
+
+.task-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f7f3ed;
+  font-size: 23px;
+}
+
+.task-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.task-arrow {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1;
+  color: #31594d;
+}
+
+/* =====================================
+   8. КНОПКИ И ЗАГОЛОВКИ ИГР
+===================================== */
+
+.primary-btn {
+  border: 0;
+  border-radius: 17px;
+  padding: 15px 23px;
+  background: linear-gradient(135deg, #28ad79, #13865d);
+  color: white;
+  font-weight: 900;
+  font-size: 16px;
+  box-shadow: 0 5px 0 #096b4a;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+}
+
+.primary-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.back-btn {
+  border: 1px solid #eee8dc;
+  background: white;
+  color: #598275;
+  font-weight: 900;
+  padding: 11px 17px;
+  border-radius: 13px;
+  transition: .2s;
+}
+
+.back-btn:hover {
+  background: #e7f5eb;
+}
+
+/* =====================================
+   9. СТРАНИЦА ИГРЫ
+===================================== */
+
+.game-page {
+  flex: 1;
+  padding: 30px 0 45px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #579b7e;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.game-heading {
+  text-align: center;
+  margin: 28px auto 25px;
+}
+
+.game-heading h1 {
+  font-size: clamp(30px, 4vw, 43px);
+  color: #19483d;
+  margin: 12px 0;
+  font-weight: 900;
+}
+
+.game-heading p {
+  color: #66877a;
+  font-size: 17px;
+}
+
+.game-stats {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 18px;
+}
+
+.game-stats span {
+  background: white;
+  padding: 11px 19px;
+  border-radius: 20px;
+  color: #628578;
+  font-weight: 800;
+  box-shadow: 0 4px 13px #557c6512;
+}
+
+.game-stats b {
+  color: #db9a3f;
+}
+
+/* =====================================
+   10. ЯБЛОНЕВЫЙ САД
+===================================== */
+
+.orchard {
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 29px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #c7edf5 0%,
+      #e5f7df 73%,
+      #b4dfa3 73%,
+      #a1d38e 100%
+    );
+
+  box-shadow: 0 12px 30px #557c6520;
+}
+
+.tree-top {
+  position: absolute;
+  top: 12px;
+  left: 24%;
+  width: 52%;
+  height: 235px;
+  border-radius: 48% 52% 45% 55%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    #b8e99d,
+    #65b77c 72%
+  );
+  box-shadow:
+    inset 0 10px 18px #e5ffc566,
+    0 12px 25px #477f5b33;
+}
+
+.tree-trunk {
+  position: absolute;
+  left: 47%;
+  top: 185px;
+  width: 7%;
+  height: 150px;
+  background: linear-gradient(
+    90deg,
+    #9d6949,
+    #c18a5d,
+    #8a5c43
+  );
+  border-radius: 30px;
+}
+
+.tree-label {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #eaffdb;
+  font-weight: 900;
+}
+
+.apple {
+  position: absolute;
+  z-index: 3;
+  top: 52px;
+  width: 82px;
+  height: 82px;
+  border: 0;
+  border-radius: 46% 46% 50% 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffb0a1,
+    #ed5c55 60%,
+    #b93d48
+  );
+  box-shadow:
+    inset -7px -8px 10px #9c263a55,
+    0 9px 12px #5a87534d;
+  animation: appleBob 2s ease-in-out infinite;
+  transition: .25s;
+}
+
+.apple::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 17px;
+  background: #6b9e50;
+  top: -10px;
+  left: 48%;
+  border-radius: 90% 0;
+  transform: rotate(20deg);
+}
+
+.apple:hover {
+  transform: scale(1.12);
+}
+
+.apple:disabled {
+  opacity: .2;
+  transform: scale(.6);
+  pointer-events: none;
+}
+
+.apple-shine {
+  position: absolute;
+  width: 14px;
+  height: 25px;
+  border-radius: 50%;
+  background: #ffffff77;
+  left: 15px;
+  top: 14px;
+  transform: rotate(30deg);
+}
+
+.apple-expression {
+  position: relative;
+  color: white;
+  font-size: 17px;
+  font-weight: 900;
+  text-shadow: 0 2px 2px #a52c3855;
+}
+
+.basket {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 55px;
+  z-index: 4;
+}
+
+.game-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.game-hint {
+  color: #739387;
+  font-weight: 800;
+}
+
+/* =====================================
+   11. РЕЗУЛЬТАТ ИГРЫ
+===================================== */
+
+.result-panel {
+  margin-top: 22px;
+  padding: 20px 23px;
+  border-radius: 22px;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 30px #729d8c22;
+}
+
+.result-icon {
+  font-size: 42px;
+}
+
+.result-panel h2 {
+  margin: 0;
+  color: #397d60;
+  font-size: 22px;
+}
+
+.result-panel p {
+  margin: 5px 0 0;
+  color: #809b93;
+}
+
+.world-btn {
+  border: 0;
+  background: #e4f4e9;
+  color: #418267;
+  border-radius: 13px;
+  padding: 12px 18px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.result-panel .world-btn {
+  margin-left: auto;
+}
+
+/* =====================================
+   12. ЭКРАН СКОРО ОТКРОЕТСЯ
+===================================== */
+
+.coming-page {
+  flex: 1;
+  text-align: center;
+  padding: 85px 0;
+}
+
+.coming-dragon {
+  font-size: 105px;
+  animation: dragonFloat 3s ease-in-out infinite;
+}
+
+.coming-page h1 {
+  font-size: 36px;
+  color: #19483d;
+}
+
+.coming-page p {
+  color: #78958e;
+  font-size: 18px;
+}
+
+/* =====================================
+   13. ПОДВАЛ
+===================================== */
+
+.footer {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #769489;
+  font-size: 15px;
+  font-weight: 900;
+  border-top: 1px solid #eee9dd;
+}
+
+/* =====================================
+   14. АНИМАЦИИ
+===================================== */
+
+@keyframes dragonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: .6;
+    transform: scale(.85) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+@keyframes appleBob {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 8px;
+  }
+}
+
+/* =====================================
+   15. АДАПТАЦИЯ ПОД ПЛАНШЕТ
+===================================== */
+
+@media (max-width: 1050px) {
+  .app-shell {
+    padding: 0 25px;
+  }
+
+  .world-grid {
+    gap: 12px;
+  }
+
+  .world-header .world-dragon {
+    font-size: 75px;
+  }
+
+  .world-info h2 {
+    font-size: 19px;
+  }
+
+  .task-name {
+    font-size: 14px;
+  }
+
+  .welcome-banner {
+    min-height: 350px;
+  }
+
+  .green-dragon {
+    font-size: 140px;
+    right: 20%;
+  }
+}
+
+/* =====================================
+   16. АДАПТАЦИЯ ПОД ТЕЛЕФОН
+===================================== */
+
+@media (max-width: 750px) {
+  .app-shell {
+    padding: 0 16px;
+  }
+
+  .topbar {
+    height: 68px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .welcome-banner {
+    min-height: 470px;
+    padding: 28px 23px;
+    align-items: flex-start;
+    border-radius: 27px;
+  }
+
+  .welcome-content h1 {
+    font-size: 43px;
+  }
+
+  .welcome-content p {
+    font-size: 16px;
+  }
+
+  .green-dragon {
+    top: auto;
+    bottom: 0;
+    right: 22%;
+    font-size: 115px;
+  }
+
+  .purple-dragon {
+    right: 55%;
+    bottom: 0;
+    font-size: 65px;
+  }
+
+  .orange-dragon {
+    right: 2%;
+    bottom: 0;
+    font-size: 75px;
+  }
+
+  .world-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .world-card {
+    min-height: auto;
+  }
+
+  .world-header {
+    height: 125px;
+  }
+
+  .world-info h2 {
+    font-size: 22px;
+  }
+
+  .world-header .world-dragon {
+    font-size: 90px;
+  }
+
+  .adventures-title {
+    font-size: 27px;
+  }
+
+  .task-button {
+    min-height: 58px;
+  }
+
+  .game-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-panel {
+    flex-wrap: wrap;
+  }
+
+  .result-panel .world-btn {
+    margin-left: 0;
+  }
+
+  .apple {
+    width: 62px;
+    height: 62px;
+  }
+
+  .apple-expression {
+    font-size: 13px;
+  }
+
+  .orchard {
+    height: 300px;
+  }
+}
+
+@media (max-width: 400px) {
+  .welcome-content h1 {
+    font-size: 36px;
+  }
+
+  .top-progress {
+    gap: 5px;
+  }
+
+  .top-progress b {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+/* Убираем старые эмодзи-дракончики */
+.welcome-decoration {
+  display: none;
+}
+
+/* Убираем старые декоративные холмы */
+.welcome-banner::before,
+.welcome-banner::after {
+  display: none;
+}
+
+/* Растения в нижней части сайта */
+.footer {
+  position: relative;
+  overflow: hidden;
+  min-height: 95px;
+  background-image: url("/dragon-banner.png");
+  background-size: 100% auto;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border: none;
+}
+.world-dragon {
+  position: absolute;
+  right: 12px;
+  top: 5px;
+  width: 145px;
+  height: 145px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.world-dragon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 7px 5px rgba(35, 70, 50, 0.15));
+  animation: dragonFloat 3s ease-in-out infinite;
+}
+
+@keyframes dragonFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.world-header {
+  position: relative;
+}
+
+/* ===== ИГРА: ПОЛЁТ ДРАКОНЧИКОВ ===== */
+
+.flight-page {
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.flight-heading {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.flight-heading h1 {
+  color: #174c3e;
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 12px 0;
+}
+
+.flight-heading p {
+  color: #58766b;
+  font-size: 18px;
+}
+
+.flight-sky {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: linear-gradient(
+    180deg,
+    #76d9ed 0%,
+    #c1f2ed 65%,
+    #e4f7ce 100%
+  );
+  box-shadow: 0 12px 35px rgba(44, 113, 91, .12);
+}
+
+.flight-sky::before {
+  content: "";
+  position: absolute;
+  bottom: -100px;
+  left: -5%;
+  width: 110%;
+  height: 180px;
+  border-radius: 50% 50% 0 0;
+  background: #8bd18c;
+}
+
+.flight-cloud {
+  position: absolute;
+  font-size: 75px;
+  opacity: .75;
+  animation: cloudFloat 5s ease-in-out infinite alternate;
+}
+
+.cloud-a {
+  top: 35px;
+  left: 8%;
+}
+
+.cloud-b {
+  top: 95px;
+  right: 12%;
+  animation-delay: 1s;
+}
+
+.cloud-c {
+  top: 230px;
+  left: 42%;
+  animation-delay: 2s;
+}
+
+@keyframes cloudFloat {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(20px); }
+}
+
+.flight-message {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.flight-big-dragon {
+  font-size: 85px;
+  animation: dragonBounce 2s ease-in-out infinite;
+}
+
+@keyframes dragonBounce {
+  50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.flight-message h2 {
+  color: #174c3e;
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 12px 0;
+}
+
+.flight-message p {
+  color: #426c5e;
+  font-size: 18px;
+}
+
+.watch-message {
+  position: absolute;
+  z-index: 4;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  color: #174c3e;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.flying-dragon {
+  position: absolute;
+  left: -100px;
+  z-index: 3;
+  font-size: 65px;
+  animation-duration: 8s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.flying-dragon.red {
+  filter: hue-rotate(115deg) saturate(1.5);
+}
+
+.flying-dragon.green {
+  filter: hue-rotate(0deg);
+}
+
+.flying-dragon.purple {
+  filter: hue-rotate(220deg);
+}
+
+.flying-dragon.orange {
+  filter: hue-rotate(65deg) saturate(1.4);
+}
+
+.lane-one {
+  top: 55px;
+  animation-name: flyOne;
+}
+
+.lane-two {
+  top: 115px;
+  animation-name: flyTwo;
+  animation-delay: .5s;
+}
+
+.lane-three {
+  top: 180px;
+  animation-name: flyThree;
+  animation-delay: 1s;
+}
+
+.lane-four {
+  top: 245px;
+  animation-name: flyFour;
+  animation-delay: 1.5s;
+}
+
+.lane-five {
+  top: 80px;
+  animation-name: flyFive;
+  animation-delay: 2s;
+}
+
+.lane-six {
+  top: 310px;
+  animation-name: flySix;
+  animation-delay: 2.5s;
+}
+
+.lane-seven {
+  top: 190px;
+  animation-name: flySeven;
+  animation-delay: 3s;
+}
+
+@keyframes flyOne {
+  to { transform: translate(120vw, 50px) rotate(10deg); }
+}
+
+@keyframes flyTwo {
+  to { transform: translate(120vw, -25px) rotate(-8deg); }
+}
+
+@keyframes flyThree {
+  to { transform: translate(120vw, 40px) rotate(8deg); }
+}
+
+@keyframes flyFour {
+  to { transform: translate(120vw, -45px) rotate(-10deg); }
+}
+
+@keyframes flyFive {
+  to { transform: translate(120vw, 65px) rotate(12deg); }
+}
+
+@keyframes flySix {
+  to { transform: translate(120vw, -30px) rotate(-8deg); }
+}
+
+@keyframes flySeven {
+  to { transform: translate(120vw, 35px) rotate(10deg); }
+}
+
+.answer-options {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.answer-btn {
+  width: 85px;
+  height: 85px;
+  border: 3px solid #b5e6ce;
+  border-radius: 24px;
+  background: white;
+  color: #167e5c;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.answer-btn:hover {
+  background: #d9f6e7;
+  transform: translateY(-5px);
+}
+
+@media (max-width: 600px) {
+  .flight-sky {
+    height: 430px;
+  }
+
+  .flying-dragon {
+    font-size: 45px;
+  }
+
+  .answer-btn {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Перенос названия третьего мира */
+
+.world-info h2 {
+  max-width: 230px;
+}
+
+.world-card.peach .world-info h2 {
+  max-width: 190px;
+  line-height: 1.15;
+}
+
+/* ===== ЯБЛОЧНЫЙ УЛОВ ===== */
+
+.apple-game {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.apple-heading {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.apple-heading h1 {
+  color: #174c3e;
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 12px 0;
+}
+
+.apple-heading p {
+  color: #58766b;
+  font-size: 18px;
+}
+
+.apple-stats {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.apple-stats div {
+  background: white;
+  padding: 13px 25px;
+  border-radius: 20px;
+  color: #174c3e;
+  box-shadow: 0 4px 12px #315d4112;
+}
+
+.apple-orchard {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: linear-gradient(
+    180deg,
+    #8de1f0,
+    #d6f6dc 75%,
+    #9bd58b
+  );
+  box-shadow: 0 12px 30px #315d4118;
+}
+
+.orchard-sun {
+  position: absolute;
+  right: 10%;
+  top: 25px;
+  font-size: 65px;
+}
+
+.orchard-cloud {
+  position: absolute;
+  font-size: 65px;
+  opacity: .8;
+}
+
+.cloud-one {
+  left: 10%;
+  top: 40px;
+}
+
+.cloud-two {
+  right: 30%;
+  top: 100px;
+}
+
+.orchard-tree {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  transform: translateX(-50%);
+  font-size: 180px;
+  text-align: center;
+  filter: drop-shadow(0 10px 8px #345c3830);
+  z-index: 1;
+}
+
+.tree-fruits {
+  font-size: 30px;
+  margin-top: -75px;
+}
+
+.apple-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  background: #e1f7e8e8;
+}
+
+.apple-mascot {
+  font-size: 85px;
+  animation: appleBounce 2s infinite ease-in-out;
+}
+
+@keyframes appleBounce {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.apple-overlay h2 {
+  color: #174c3e;
+  font-size: clamp(22px, 3vw, 32px);
+  margin: 10px;
+}
+
+.apple-overlay p {
+  color: #426c5e;
+  font-size: 18px;
+}
+
+.falling-apple {
+  position: absolute;
+  top: 130px;
+  z-index: 5;
+  width: 85px;
+  height: 100px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: appleFall 9s linear forwards;
+}
+
+.apple-emoji {
+  font-size: 53px;
+  filter: drop-shadow(0 5px 4px #4b613c40);
+}
+
+.apple-number {
+  margin-top: -8px;
+  background: white;
+  border-radius: 12px;
+  padding: 5px 8px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #174c3e;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px #345c3820;
+}
+
+@keyframes appleFall {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  25% {
+    transform: translateY(65px) rotate(12deg);
+  }
+  50% {
+    transform: translateY(145px) rotate(-12deg);
+  }
+  75% {
+    transform: translateY(230px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(330px) rotate(-8deg);
+  }
+}
+
+.apple-caught {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0);
+}
+
+.apple-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  background: white;
+  color: #174c3e;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.apple-result-stars {
+  font-size: 32px;
+  margin: 12px;
+}
+
+@media (max-width: 600px) {
+  .apple-orchard {
+    height: 450px;
+  }
+
+  .orchard-tree {
+    font-size: 130px;
+  }
+
+  .falling-apple {
+    width: 65px;
+  }
+
+  .apple-emoji {
+    font-size: 42px;
+  }
+
+  .apple-number {
+    font-size: 14px;
+  }
+
+  .apple-stats {
+    gap: 7px;
+  }
+
+  .apple-stats div {
+    padding: 10px;
+  }
+}
+.next-task-btn {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #20b77d, #07865e);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 0 #08734f;
+  transition: transform 0.2s ease;
+}
+
+.next-task-btn:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== НОВЫЕ МИНИ-ИГРЫ ===== */
+
+.mini-game-page {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+.mini-game-heading {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.mini-game-heading h1 {
+  color: #174d3e;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 12px 0;
+}
+
+.mini-game-heading p {
+  color: #648477;
+  font-size: 18px;
+}
+
+.mini-game-card {
+  max-width: 760px;
+  min-height: 440px;
+  margin: 0 auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #e0f7e9, #f0eaff);
+  border: 1px solid #c9e9d8;
+  border-radius: 30px;
+  box-shadow: 0 12px 35px #234b3212;
+  text-align: center;
+}
+
+.mini-progress,
+.breath-progress {
+  color: #248b69;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.mini-picture {
+  font-size: 65px;
+  margin: 25px 0;
+}
+
+.mini-game-card h2 {
+  color: #204d40;
+  font-size: 25px;
+  line-height: 1.4;
+}
+
+.mini-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.mini-option {
+  min-width: 110px;
+  padding: 16px 22px;
+  border: 2px solid #d7eadf;
+  border-radius: 18px;
+  background: #fffefa;
+  color: #214b3d;
+  font-size: 21px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.mini-option:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: #23a879;
+}
+
+.mini-option.correct {
+  background: #d4f5dc;
+  border-color: #36b978;
+}
+
+.mini-option.wrong {
+  background: #ffe1df;
+  border-color: #ed8c82;
+}
+
+.mini-feedback {
+  margin-top: 25px;
+  animation: miniAppear .3s ease;
+}
+
+.mini-feedback h3 {
+  color: #21865e;
+  margin-bottom: 20px;
+}
+
+.mini-finished {
+  padding: 45px 10px;
+  animation: miniAppear .4s ease;
+}
+
+.mini-finished-dragon {
+  font-size: 85px;
+  margin-bottom: 15px;
+}
+
+.mini-finished p {
+  color: #648477;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.breath-content {
+  padding: 25px 10px;
+}
+
+.breath-dragon {
+  font-size: 100px;
+  margin-bottom: 20px;
+  transition: transform 2s ease-in-out;
+}
+
+.breath-dragon.breathing {
+  animation: dragonBreath 4s ease-in-out infinite;
+}
+
+.breath-content p {
+  color: #648477;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+@keyframes dragonBreath {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes miniAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .mini-game-card {
+    padding: 22px 15px;
+  }
+
+  .mini-option {
+    min-width: 85px;
+    padding: 13px;
+  }
+
+  .mini-game-card h2 {
+    font-size: 21px;
+  }
+}
+/* ===== ПОДВАЛ ВО ВРЕМЯ ИГР ===== */
+
+.app-shell.game-mode .footer {
+  min-height: 65px;
+  margin-top: auto;
+  background-image: none;
+  background-color: #e8f5e9;
+  border-top: 1px solid #d5ead9;
+  border-radius: 18px 18px 0 0;
+  color: #438268;
+  font-size: 15px;
+}
+/* ===== ФОН ВО ВРЕМЯ ИГР ===== */
+
+.app-shell.game-mode {
+  background-image:
+    linear-gradient(
+      rgba(245, 252, 245, 0.78),
+      rgba(245, 252, 245, 0.78)
+    ),
+    url("/dragon-banner.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Игровые блоки остаются читаемыми */
+.app-shell.game-mode .flight-page,
+.app-shell.game-mode .apple-game,
+.app-shell.game-mode .mini-game-page {
+  background: transparent;
+}
+
+/* ===== ИГРА «УГАДАЙ ЭМОЦИЮ» ===== */
+
+.emotion-card {
+  text-align: center;
+}
+
+.emotion-dragon {
+  width: 260px;
+  height: 260px;
+  max-width: 100%;
+  margin: 10px auto 20px;
+  background-image: url("/dragons-emotions.png");
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  background-position-y: center;
+  border-radius: 24px;
+}
+
+.emotion-dragon img {
+  display: none;
+}
+
+/* Зелёный дракончик — радость */
+.emotion-dragon.joy {
+  background-position-x: 0%;
+}
+
+/* Фиолетовый дракончик — грусть */
+.emotion-dragon.sadness {
+  background-position-x: 50%;
+}
+
+/* Оранжевый дракончик — злость */
+.emotion-dragon.anger {
+  background-position-x: 100%;
+}
+
+.emotion-options {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+.emotion-options .mini-option {
+  min-height: 65px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.emotion-card .mini-feedback p {
+  margin: 10px auto 18px;
+  max-width: 550px;
+  line-height: 1.6;
+}
+.completion-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.completion-card {
+  width: 100%;
+  max-width: 620px;
+  padding: 55px 30px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 12px 40px rgba(70, 80, 110, 0.10);
+}
+
+.completion-dragon {
+  font-size: 90px;
+  margin-bottom: 15px;
+}
+
+.completion-card h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 15px 0;
+  color: #30334b;
+}
+
+.completion-card p {
+  color: #777b91;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.completion-stars {
+  margin: 30px auto 15px;
+  font-size: 38px;
+  font-weight: 800;
+  color: #efa92d;
+}
+
+.completion-message {
+  margin-bottom: 30px;
+  color: #73778c;
+  font-size: 17px;
+  font-weight: 600;
+}
