@@ -105,7 +105,7 @@ function FlightGame({ onBack, onNext, onComplete }) {
         </span>
         <h1>Полёт дракончиков</h1>
         <p>
-          Смотри внимательно и сосчитай всех красных дракончиков!
+          Смотри внимательно и сосчитай всех фиолетовых дракончиков!
         </p>
       </div>
 
@@ -166,7 +166,7 @@ function FlightGame({ onBack, onNext, onComplete }) {
               <>
                 <div className="flight-big-dragon">🎉</div>
                 <h2>Ура! Ты всё правильно посчитал!</h2>
-                <p>В небе было 3 красных дракончика!</p>
+                <p>В небе было 3 фиолетовых дракончика!</p>
                 <button className="primary-btn" onClick={onNext}>
                   Следующее задание →
                 </button>
@@ -176,7 +176,7 @@ function FlightGame({ onBack, onNext, onComplete }) {
                 <div className="flight-big-dragon">🐲</div>
                 <h2>Попробуем ещё раз?</h2>
                 <p>
-                  Красных дракончиков было 3. В следующий раз получится!
+                  Фиолетовых дракончиков было 3. В следующий раз получится!
                 </p>
                 <button className="primary-btn" onClick={startGame}>
                   Играть ещё раз ↻
