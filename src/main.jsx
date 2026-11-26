@@ -143,7 +143,7 @@ function FlightGame({ onBack, onNext, onComplete }) {
         {stage === "question" && (
           <div className="flight-message">
             <div className="flight-big-dragon">🐲</div>
-            <h2>Сколько было красных дракончиков?</h2>
+            <h2>Сколько было фиолетовых дракончиков?</h2>
             <p>Выбери правильный ответ:</p>
 
             <div className="answer-options">
@@ -405,19 +405,19 @@ const miniGames = {
     subtitle: "Найди правильный порядок букв!",
     questions: [
       {
-        question: "Собери слово из букв К – О – Т",
+        question: "Собери слово из букв О – Т – К",
         picture: "🐱",
         options: ["КОТ", "ТОК", "ОКТ"],
         correct: 0
       },
       {
-        question: "Собери слово из букв М – А – К",
+        question: "Собери слово из букв А – М – К",
         picture: "🌺",
         options: ["АКМ", "МАК", "КАМ"],
         correct: 1
       },
       {
-        question: "Собери слово из букв Д – О – М",
+        question: "Собери слово из букв О – М – Д",
         picture: "🏠",
         options: ["ДОМ", "МОД", "ОДМ"],
         correct: 0
@@ -1085,6 +1085,8 @@ function App() {
             >
               Вернуться на карту 🗺️
             </button>
+
+            
             <button className="primary-btn" onClick={resetProgress}>
   🔄 Начать заново
 </button> 
